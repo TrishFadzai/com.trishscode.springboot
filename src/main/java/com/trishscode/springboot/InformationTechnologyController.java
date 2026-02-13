@@ -1,8 +1,6 @@
 package com.trishscode.springboot;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -10,21 +8,29 @@ import java.util.List;
 @RequestMapping("api/v1/informationtechnologies")
 
 public class InformationTechnologyController {
+    private final InformationTechnologyService informationTechnologyService;
+
+    public InformationTechnologyController(InformationTechnologyService informationTechnologyService) {
+        this.informationTechnologyService = informationTechnologyService;
+    }
+
     @GetMapping
 
     public List<InformationTechnology> getTechnologies () {
-        return List.of(
-                new InformationTechnology(
-                        1,
-                        "Trish",
-                        "js, node, react, tailwindcss"
-                ),
-                new InformationTechnology(
-                        2,
-                        "Mike",
-                        "java, spring, springboot"
-
-        )
-        );
+        return informationTechnologyService.getAllInformationTechnologies();
     }
+
+    @GetMapping("{id}")
+    public InformationTechnology getTechnologyById (
+            @PathVariable Integer id
+    ) {
+        return informationTechnologyService.getInformationTechnologyById(id);
+    }
+    @PostMapping
+    public void addNewInformationTechnology(
+            @RequestBody InformationTechnology informationTechnology
+    ) {
+        informationTechnologyService.insertInformationTechnology (informationTechnology);
+    }
+
 }

@@ -1,15 +1,20 @@
 package com.trishscode.springboot;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 
 import java.util.Objects;
-
+@Entity
 public class InformationTechnology {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
     private String name;
     private String techStack;
 
     public InformationTechnology() {
-
-
     }
 
     public InformationTechnology(Integer id, String name, String techStack) {

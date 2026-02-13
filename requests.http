@@ -3,3 +3,16 @@ GET http://localhost:8081
 
 ###
 GET http://localhost:8081/api/v1/informationtechnologies
+
+###
+GET http://localhost:8081/api/v1/informationtechnologies/1
+
+
+###
+POST http://localhost:8081/api/v1/informationtechnologies
+Content-Type: application/json
+
+{
+  " name": "Trish",
+  "teckStack": "java, dspring boot, spring"
+}
